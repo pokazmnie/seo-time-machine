@@ -1,0 +1,49 @@
+{
+  "name": "@pokazmnie/seo-time-machine",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Free SEO domain history analyzer based on the Internet Archive Wayback Machine.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "seo-time-machine": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "seo",
+    "wayback-machine",
+    "domain-history",
+    "internet-archive",
+    "marketing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pokazmnie/seo-time-machine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pokazmnie/seo-time-machine/issues"
+  },
+  "homepage": "https://pokazmnie.pl/narzedzia/seo-time-machine",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

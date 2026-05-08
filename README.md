@@ -1,14 +1,16 @@
 # SEO Time Machine
 
-Free SEO domain history MVP based on the Internet Archive Wayback Machine.
+Free SEO domain history analyzer based on the Internet Archive Wayback Machine.
 
-Live tool: https://pokazmnie.pl/narzedzia/seo-time-machine
+Live web MVP: https://pokazmnie.pl/narzedzia/seo-time-machine
 
-## What it does
+This repository contains the extracted core analyzer, public TypeScript types, a small CLI and an example Markdown report. The live browser version still runs inside the `pokazmnie.pl` codebase, but the main logic is available here for review and reuse.
 
-SEO Time Machine helps you do a quick historical check of a domain before starting SEO work, buying an aged domain, or investigating a suspicious project history.
+## What It Does
 
-The first MVP checks:
+SEO Time Machine helps you do a quick historical check of a domain before starting SEO work, buying an aged domain or investigating a suspicious project history.
+
+The MVP checks:
 
 - sampled Wayback Machine captures for a domain,
 - historical title, meta description, H1, canonical and robots meta,
@@ -18,7 +20,77 @@ The first MVP checks:
 - current homepage SEO snapshot,
 - a Markdown report that can be copied into notes or given to an AI agent.
 
-## What it does not do
+## Quick Start
+
+```bash
+npm install
+npm run build
+node dist/cli.js example.com --mode quick
+```
+
+After building, you can run the compiled CLI:
+
+```bash
+node dist/cli.js example.com --mode quick
+node dist/cli.js pokazmnie.pl --mode standard --out report.md
+node dist/cli.js wikipedia.org --json
+```
+
+The CLI prints Markdown by default. Use `--json` if you want the full structured report.
+
+## Use As A Module
+
+When installed from this repository or used as a workspace package:
+
+```ts
+import { analyzeSeoTimeMachine } from '@pokazmnie/seo-time-machine'
+
+const report = await analyzeSeoTimeMachine('example.com', 'quick')
+
+console.log(report.score)
+console.log(report.markdown)
+```
+
+Main exported types:
+
+- `SeoTimeMachineReport`
+- `SeoSnapshot`
+- `HistoricalUrlSample`
+- `LiveSnapshot`
+- `CdxCapture`
+- `SeoTimeMachineMode`
+
+## Project Structure
+
+```txt
+src/core.ts       core analyzer and report builder
+src/index.ts      public exports
+src/cli.ts        command-line wrapper
+examples/         example Markdown report
+```
+
+## Data Sources
+
+The MVP uses only free/public sources:
+
+- Internet Archive Wayback Machine CDX API,
+- sampled archived HTML snapshots,
+- a live homepage fetch for the current SEO snapshot.
+
+It does not store raw archived HTML by default. The extracted fields are enough for the first report.
+
+## Hosted Limits
+
+The hosted version on `pokazmnie.pl` is intentionally small and polite:
+
+- quick mode: up to 5 archived HTML snapshots,
+- standard mode: up to 8 archived HTML snapshots,
+- CDX URL/capture records are capped and sampled,
+- the request has a strict time budget, so very slow Wayback responses may return a smaller report.
+
+Wayback Machine is a public archive, not a paid SEO database. It can be slow, incomplete or temporarily unavailable.
+
+## What It Does Not Do
 
 This MVP is intentionally free and limited.
 
@@ -32,53 +104,17 @@ This MVP is intentionally free and limited.
 
 The result is a first-pass forensic report, not a final SEO verdict.
 
-## Data sources
+## Example Output
 
-The MVP uses:
-
-- Internet Archive Wayback Machine CDX API,
-- sampled archived HTML snapshots,
-- a live homepage fetch for the current SEO snapshot.
-
-It does not store raw archived HTML by default. The useful extracted fields are enough for the first report.
-
-## Why the limits exist
-
-Wayback Machine is a public, free archive. It is not a paid SEO database and it does not provide a guaranteed SLA for this use case.
-
-That means:
-
-- not every domain has historical captures,
-- some captures are incomplete,
-- JavaScript-heavy sites may be hard to interpret,
-- CDX requests can be slow or temporarily unavailable,
-- large bulk processing would be unfair to public infrastructure.
-
-The hosted MVP therefore uses sampling, small request limits and caching-friendly behavior.
-
-Current hosted limits:
-
-- quick mode: up to 5 archived HTML snapshots,
-- standard mode: up to 8 archived HTML snapshots,
-- CDX URL/capture records are capped and sampled,
-- the request has a strict time budget, so very slow Wayback responses may return a smaller report.
-
-## Current status
-
-The first web implementation lives inside the `pokazmnie.pl` codebase and is exposed as:
-
-https://pokazmnie.pl/narzedzia/seo-time-machine
-
-This repository is the public home for the extracted standalone version, documentation and future CLI/MCP adapter.
+See [`examples/example-report.md`](examples/example-report.md).
 
 ## Roadmap
 
-- Extract the core engine into this repository.
-- Add a small CLI wrapper.
-- Add example reports.
-- Add tests for parsing archived HTML.
-- Add MCP tools for agent workflows.
-- Add a blog post explaining the build process.
+- Add parser-focused tests for archived HTML.
+- Add a small cache adapter for repeated local runs.
+- Add example JSON reports.
+- Add an MCP adapter for agent workflows.
+- Extract more of the live web UI documentation into this repository.
 
 ## Brand
 
