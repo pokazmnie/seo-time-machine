@@ -56,6 +56,13 @@ That means:
 
 The hosted MVP therefore uses sampling, small request limits and caching-friendly behavior.
 
+Current hosted limits:
+
+- quick mode: up to 5 archived HTML snapshots,
+- standard mode: up to 8 archived HTML snapshots,
+- CDX URL/capture records are capped and sampled,
+- the request has a strict time budget, so very slow Wayback responses may return a smaller report.
+
 ## Current status
 
 The first web implementation lives inside the `pokazmnie.pl` codebase and is exposed as:
